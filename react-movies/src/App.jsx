@@ -1,20 +1,23 @@
-import "./App.css";
+import "./css/App.css";
 import Home from "./pages/home";
 import Favorites from "./pages/Favorites";
 import { Routes, Route } from "react-router-dom";
 import NavBar from "./components/NavBar";
+import { MovieProvider } from "./context/MovieContext"; // adjust path if needed
+
 function App() {
-  const movideNumber = 1;
   return (
-    <div>
-      <NavBar />
-      <main className="main-content">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/favorites" element={<Favorites />} />
-        </Routes>
-      </main>
-    </div>
+    <MovieProvider>
+      <div>
+        <NavBar />
+        <main className="main-content">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/favorites" element={<Favorites />} />
+          </Routes>
+        </main>
+      </div>
+    </MovieProvider>
   );
 }
 
